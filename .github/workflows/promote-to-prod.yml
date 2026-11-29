@@ -10,7 +10,11 @@
 #   2. bumps the version in <addon>/config.{json,yaml}, creating the prod
 #      folder from the edge template on first promotion,
 #   3. moves the mutable :latest tag in GHCR to point at that same image
-#      digest (via `docker buildx imagetools create`, no rebuild).
+#      digest (via `docker buildx imagetools create`, no rebuild),
+#   4. for add-ons built from a Dockerfile (nornwatt), pins its FROM to the
+#      image of that version, so the version bump installs exactly it,
+#   5. for nornwatt, writes README.md (the add-on page) from the promoted
+#      release with its scripts/addon_readme.py.
 #
 # Run manually from the Actions tab once a version has spent enough time on
 # edge to be considered stable.
@@ -157,6 +161,38 @@ jobs:
             echo ""
             echo "**Other releases:** see the [release history](https://github.com/${SOURCE_REPO}/releases) for versions on other channels."
           } >> "${PROD_FOLDER}/CHANGELOG.md"
+
+      - name: Pin Dockerfile to the version's image
+        env:
+          PROD_FOLDER: ${{ steps.meta.outputs.prod_folder }}
+          IMAGE: ${{ steps.meta.outputs.image }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          DOCKERFILE="${PROD_FOLDER}/Dockerfile"
+          [[ -f "$DOCKERFILE" ]] || { echo "No Dockerfile: the add-on pulls ${IMAGE}:${VERSION} itself."; exit 0; }
+          sed -i -E "s#^FROM ${IMAGE//./\\.}:.*#FROM ${IMAGE}:${VERSION}#" "$DOCKERFILE"
+          grep -q "^FROM ${IMAGE}:${VERSION}$" "$DOCKERFILE" || {
+            echo "::error::${DOCKERFILE} has no 'FROM ${IMAGE}:…' line to pin"; exit 1; }
+
+      - name: Checkout the promoted release (nornwatt)
+        if: inputs.addon == 'nornwatt'
+        uses: actions/checkout@v4
+        with:
+          repository: CyberDNS/nornwatt
+          ref: v${{ inputs.version }}
+          path: source
+
+      - name: Update README.md (nornwatt)
+        if: inputs.addon == 'nornwatt'
+        env:
+          PROD_FOLDER: ${{ steps.meta.outputs.prod_folder }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! -f source/scripts/addon_readme.py ]]; then
+            echo "::warning::v${VERSION} has no scripts/addon_readme.py yet; README.md left as it is."
+            exit 0
+          fi
+          python3 source/scripts/addon_readme.py prod "v${VERSION}" > "${PROD_FOLDER}/README.md"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
