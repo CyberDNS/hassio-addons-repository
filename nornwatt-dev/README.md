@@ -1,29 +1,67 @@
 # Home Assistant Add-on: Nornwatt (dev)
 
-__This is the development channel of Nornwatt. It runs nightly builds from the `main` branch and may be unstable. Do not use in a production environment unless you fully understand the implications.__
-
-An open-source, vendor-neutral energy management platform for homeowners.
+__This is the development channel of Nornwatt. It runs a build of every merge to the `main` branch and may be unstable. Do not use in a production environment unless you fully understand the implications.__
 
 ![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield]
 
-## About
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/13ae8d830605b3838e41dfc31d49833c7962e65e/branding/nornwatt-logo-on-dark.svg">
+    <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/13ae8d830605b3838e41dfc31d49833c7962e65e/branding/nornwatt-logo-on-light.svg" height="64">
+  </picture>
+</p>
 
-Nornwatt connects to your smart-home backends (Home Assistant, ioBroker, Tibber, etc.) and provides:
+<p align="center">
+  Open-source, vendor-neutral energy management for your home.<br>
+  Plans your battery, car and heating around solar, prices and your household, and controls them.
+</p>
 
-- Real-time energy monitoring across all your devices
-- Optimized device scheduling (PV overflow, MILP-based planning)
-- A built-in web UI and REST API
+<p align="center">
+  <a href="https://nornwatt.com"><b>nornwatt.com</b></a> ·
+  <a href="https://nornwatt.com/docs/getting-started/installation/">Install</a> ·
+  <a href="https://nornwatt.com/docs/">Documentation</a> ·
+  <a href="https://nornwatt.com/docs/devices/">Supported devices</a>
+</p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/13ae8d830605b3838e41dfc31d49833c7962e65e/docs/images/home-dark.png">
+  <img alt="The Nornwatt home page: live power flow, today's figures and the day's plan" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/13ae8d830605b3838e41dfc31d49833c7962e65e/docs/images/home-light.png">
+</picture>
+
+## What it is
+
+Nornwatt is an energy manager for a home with solar panels, a battery, an electric car, a heat pump or other large
+loads. It runs on your own hardware next to Home Assistant.
+
+- **Plans ahead.** Every 15 minutes an optimizer plans the coming hours and days from price, solar and consumption
+  forecasts.
+- **Controls your devices, or only watches.** Each device starts in observe mode and is handed over when you are
+  ready. If Nornwatt stops, every device goes back to its own logic.
+- **Works with what you have.** Anything Home Assistant can read or command, plus direct support for SMA (Modbus),
+  Zendure, openWB, Tasmota, Tibber and ENTSO-E prices.
+- **Learns your house** and **shows what it saves** against a simulated house without planning.
+
+The name comes from the three Norns of Norse myth, who spin the threads of past, present and future: Nornwatt
+learns from what has been, measures what is, and plans what will be.
+
+**To install and use Nornwatt, go to [nornwatt.com](https://nornwatt.com).**
 
 The dev channel tracks the `main` branch of [CyberDNS/nornwatt](https://github.com/CyberDNS/nornwatt) and is updated on every merge to `main`.
 
 ## Getting started
 
 1. Add this repository as a custom add-on repository in the Home Assistant UI:  
-   **Supervisor → Add-on Store → ⋮ → Repositories → `https://github.com/CyberDNS/hassio-addons-repository`**
+   **Settings → Add-ons → Add-on Store → ⋮ → Repositories → `https://github.com/CyberDNS/hassio-addons-repository`**
 2. Install **Nornwatt (dev)**.
 3. Start the add-on and open it from the sidebar (**Nornwatt**, via Ingress).
    No `config.yaml` and no access token are needed: the add-on connects to this Home Assistant
    by itself and opens on a start page. Add your devices and tariff under **Settings**.
+
+The full guide is at [nornwatt.com](https://nornwatt.com/docs/getting-started/installation/).
+
+## Configuration
+
+Everything can be configured in the web UI (**Settings**). It is stored in `config.yaml` (and `secrets.yaml`) in the add-on's configuration folder (`/addon_configs/<repository>_nornwatt-dev/`), which you can also edit by hand. A mistake in the file never stops the add-on: it starts anyway and lists the problems in the web UI, where they can be fixed. See the [Nornwatt documentation](https://nornwatt.com/docs/) for the full configuration reference.
 
 ## Moving from Energy Assistant
 
@@ -41,21 +79,17 @@ Nornwatt is the new name of Energy Assistant. Home Assistant treats it as a new 
    dashboards that used `sensor.energy_assistant_…` entities.
 5. Uninstall the old add-on.
 
-## Configuration
-
-Everything can be configured in the web UI (**Settings**). It is stored in `config.yaml` (and `secrets.yaml`) in the add-on's configuration folder (`/addon_configs/<repository>_nornwatt-dev/`), which you can also edit by hand. A mistake in the file never stops the add-on: it starts anyway and lists the problems in the web UI, where they can be fixed. See the [Nornwatt documentation](https://github.com/CyberDNS/nornwatt/tree/main/docs) for the full configuration reference.
-
 ## Release channels
 
-| Add-on folder            | Stability          | Docker tag |
-| ------------------------ | ------------------ | ---------- |
-| `nornwatt-dev`   | Nightly / unstable | `:dev`     |
-| `nornwatt-edge`  | Pre-release        | `:edge`    |
-| `nornwatt`       | Stable             | `:latest`  |
+| Add-on          | Stability          | Updated                                    |
+| --------------- | ------------------ | ------------------------------------------ |
+| Nornwatt (dev)  | Nightly / unstable | on every merge to `main`                   |
+| Nornwatt (edge) | Pre-release        | on every published release                 |
+| Nornwatt        | Stable             | when a release is promoted after edge      |
 
 ## Issues
 
-Please open issues on the [nornwatt project page](https://github.com/CyberDNS/nornwatt/issues).  
+Please open issues on the [Nornwatt project page](https://github.com/CyberDNS/nornwatt/issues).  
 Do **not** open issues on this add-on repository.
 
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
