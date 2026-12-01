@@ -1,0 +1,97 @@
+#include <tunables/global>
+
+# AppArmor profile of the Lupusec2Mqtt add-on (the same file is in
+# Lupusec2Mqtt, Lupusec2Mqtt-edge and Lupusec2Mqtt-dev). The Supervisor
+# renames the profile to the add-on's full slug when it loads it, so the file
+# must keep exactly one top-level profile (one "profile" line at column 0).
+profile Lupusec2Mqtt flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+
+  # Root in the container may still handle its own files, but gets none of
+  # the other capabilities.
+  capability chown,
+  capability dac_override,
+  capability dac_read_search,
+  capability fowner,
+  capability fsetid,
+  capability kill,
+
+  # Lupusec panel (HTTP), MQTT broker, DNS, and the web UI on 8080 (ingress).
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network netlink raw,
+  network unix,
+
+  # Stop/kill from Docker: unconfined, or via runc where runc has its own profile.
+  signal (receive) peer=unconfined,
+  signal (receive) peer=runc,
+  signal (send, receive) peer=@{profile_name},
+
+  /{usr/,}bin/sh ix,
+  /{usr/,}bin/dash ix,
+
+  # .NET runtime and the application.
+  /usr/share/dotnet/dotnet ix,
+  /usr/share/dotnet/** rmk,
+  /{usr/,}lib/** rm,
+  /{usr/,}lib64/** rm,
+  /usr/share/** rk,
+  /etc/** rk,
+  /app/ r,
+  /app/** rmk,
+
+  # Add-on options (/data/options.json) and anything else in /data.
+  /data/ r,
+  /data/** rwk,
+
+  # .NET: diagnostics IPC sockets and temp files, the JIT's double-mapped
+  # memory (memfd), and ASP.NET's data protection keys in $HOME.
+  /tmp/ rw,
+  /tmp/** rwlkm,
+  /var/tmp/ rw,
+  /var/tmp/** rwlkm,
+  /dev/shm/ r,
+  /dev/shm/** rwlkm,
+  "/memfd:doublemapper (deleted)" rwm,
+  owner /root/ rw,
+  owner /root/** rwlk,
+
+  # What the .NET runtime reads about the system (CPU count, memory, cgroup
+  # limits, own process).
+  @{PROC}/ r,
+  @{PROC}/cpuinfo r,
+  @{PROC}/meminfo r,
+  @{PROC}/stat r,
+  @{PROC}/loadavg r,
+  @{PROC}/sys/kernel/random/* r,
+  @{PROC}/sys/kernel/osrelease r,
+  @{PROC}/sys/vm/overcommit_memory r,
+  owner @{PROC}/@{pid}/** r,
+  owner @{PROC}/@{pid}/fd/ r,
+  owner @{PROC}/@{pid}/task/@{tid}/comm rw,
+  /sys/devices/system/cpu/ r,
+  /sys/devices/system/cpu/** r,
+  /sys/devices/system/node/ r,
+  /sys/devices/system/node/** r,
+  /sys/fs/cgroup/** r,
+
+  # As in Docker's default profile: no writes to /proc and /sys.
+  deny @{PROC}/* w,
+  deny @{PROC}/{[^1-9],[^1-9][^0-9],[^1-9s][^0-9y][^0-9s],[^1-9][^0-9][^0-9][^0-9/]*}/** w,
+  deny @{PROC}/sys/[^k]** w,
+  deny @{PROC}/sys/kernel/{?,??,[^s][^h][^m]**} w,
+  deny @{PROC}/sysrq-trigger rwklx,
+  deny @{PROC}/kcore rwklx,
+  deny /sys/[^f]*/** wklx,
+  deny /sys/f[^s]*/** wklx,
+  deny /sys/fs/[^c]*/** wklx,
+  deny /sys/fs/c[^g]*/** wklx,
+  deny /sys/fs/cg[^r]*/** wklx,
+  deny /sys/firmware/** rwklx,
+  deny /sys/kernel/security/** rwklx,
+  deny mount,
+  deny umount,
+  deny ptrace,
+}
