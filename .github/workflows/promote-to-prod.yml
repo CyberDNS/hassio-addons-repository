@@ -114,7 +114,7 @@ jobs:
           if [[ ! -d "$PROD_FOLDER" ]]; then
             echo "Creating new add-on folder: ${PROD_FOLDER}"
             mkdir -p "$PROD_FOLDER"
-            for f in config.json config.yaml Dockerfile icon.png logo.png README.md; do
+            for f in config.json config.yaml Dockerfile apparmor.txt icon.png logo.png README.md; do
               [[ -f "${EDGE_FOLDER}/${f}" ]] && cp "${EDGE_FOLDER}/${f}" "${PROD_FOLDER}/${f}"
             done
             echo "# Changelog" > "${PROD_FOLDER}/CHANGELOG.md"
