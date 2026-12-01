@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.3.0 (2026-12-01)
+
+Nornwatt now tells you when something is wrong, the household baseline is a device of its own, and the savings compare each device with its own behaviour without Nornwatt.
+
+## What you need to do
+
+Nothing. On the first start:
+
+- An existing household baseline (a consumer whose learned forecast subtracts `auto`) becomes the new built-in baseline device. Your `config.yaml` is not rewritten.
+- The savings recorded so far are recomputed once with the new comparison, as far back as the 5-minute history reaches (about two weeks). The Savings page names the recomputed period.
+
+## New
+
+**Health checks and alerts**
+- Nornwatt checks itself every 30 seconds: devices that do not answer or do not follow their setpoint, the Home Assistant and MQTT connections, failed or outdated plans, missing prices or PV forecast, SoC jumps, the fail-safe release.
+- Alerts show on the new Alerts page and in the status bar, as Home Assistant notifications that disappear when the problem is gone, optionally as a push message to your phone, and as MQTT entities. Settings → Alerts.
+
+**Household baseline as a built-in device**
+- A house with a meter gets the baseline automatically: the consumption behind the meter minus every device that is forecast or planned on its own. It now has its own live value, history and learning, also for loads that are not Home Assistant sensors (a charger over MQTT).
+
+**Savings**
+- Each battery and charger has a setting for what it would do without Nornwatt (for a charger: at once when plugged in, from solar surplus, from a set time, …). The savings compare against that.
+- A planned saving next to the realized one: what the current plan expects of the hours to come, per day, and what the day-ahead plan expected of each day.
+- What a battery leaves at the meter while regulating is measured and counted in the house without Nornwatt too.
+
+**Pages**
+- Home: consumption by purpose, grid energy per tariff and an energy-flow diagram.
+- Device pages in the order of time (now, future, past); heating and appliances pages with today's energy per device.
+- Support page: an anonymised, encrypted support bundle and a pre-filled GitHub issue.
+
+**Plans**
+- Every plan keeps the optimizer's inputs, so past plans can be replayed.
+- Batteries: a fixed loss while converting, measured from the battery-side power where the battery reports it.
+
+## Fixes
+
+- A battery's discharge never exceeds the load, and follows a load drop instead of switching off.
+- SMA Sunny Boy Storage: charge setpoints at the AC connection; commands repeated every 2 minutes.
+- Cars: after a restart the SoC estimate is rebuilt from the charger's history.
+- Thermal loads: minimum run and off times in hours, the control loop's hold is planned, no daily thermostat resync.
+- Power charges: a later month in the plan starts from this month's peak.
+- Savings: battery resyncs only at a shared SoC limit and with the real ledger's cost; recomputes include the thermal loads.
+- The API server stops cleanly (open requests and MCP streams end at once).
+- Plan explanations: a battery's hold reason compares per kWh stored and names its standby use.
+
+## Documentation
+
+https://nornwatt.com/docs/, with a new page on alerts.
+
+
+
+
 ## 0.2.0 (2026-11-28)
 
 Energy Assistant is now **Nornwatt**, and this release is the largest so far: a full web UI with configuration in the browser, a new device model, control you switch on per device, and savings measured against a simulated house without planning.
