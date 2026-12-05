@@ -1,6 +1,6 @@
 {
   "name": "Lupusec2Mqtt",
-  "version": "4.1.3",
+  "version": "4.2.0",
   "slug": "Lupusec2Mqtt",
   "description": "Connect your Lupusec Alarm system to HomeAssistant by an MQTT integration",
   "startup": "application",
