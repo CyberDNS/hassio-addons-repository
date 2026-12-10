@@ -1,5 +1,63 @@
 # Changelog
 
+## 0.4.0 (2026-12-10)
+
+Nornwatt now learns how your cars are driven and plans them over several days, estimates electricity prices beyond the published ones and plans the days after along, and can test a device before it takes control of it.
+
+## What you need to do
+
+Nothing. On the first start:
+
+- Your tariffs are converted to the new form: each tariff is now either a purchase or a feed-in tariff, and the meters say which ones apply. Nornwatt rewrites `config.yaml` once and keeps a copy of the old file in `config_backups/`. Every device pays the same prices as before.
+- The savings recorded so far are recomputed once with the corrected battery bookkeeping, as far back as the 5-minute history reaches (about two weeks).
+- Learned driving habits are used for planning by default once a car's habits are confident (after 14 days). To keep planning a car only on your weekly targets, turn off **Plan with the learned driving habits** in the car's settings.
+
+To go back to 0.3.0, restore the backup Home Assistant takes before the update: 0.3.0 does not read the converted tariffs.
+
+## New
+
+**Cars**
+- Nornwatt learns each car's driving habits: how much it uses per weekday, when it leaves and comes back, and how likely it is plugged in in the evening.
+- It plans a car over several days: every target of the week, the usual trips in between and a reserve on arrival in one plan, so a cheap night can charge for a later day. A car that is away is planned for when it is expected back.
+
+**Prices and the days ahead**
+- A learned spot price forecast (new forecast type, needs an ENTSO-E token) estimates the prices for the 4 days after the published ones, with a band, instead of repeating the last day. It has its own page on the Learning page.
+- With the price forecast, the plan looks on beyond its horizon (up to 5 days, in hourly steps): a deadline days ahead, or a cheap weekend, is taken into account now. The Plan page shows it as "Outlook".
+
+**Devices**
+- Self-test: before you hand a device over from observe mode to control, Nornwatt can check that it reacts as expected (battery charge and discharge, charger currents, switch on and off) and reports wrong direction, wrong scale or no reaction. The hand-over asks when a device is untested or failed its last test.
+- Power by state of charge: Nornwatt learns how much power a battery or car really takes and gives near full and near empty. Set **Power used for planning** to *Learned power curve* to plan with it.
+- Zendure: the battery's own calibration charge is recognised, planned and booked in both houses, so it is no loss in the savings and raises no false alert.
+
+**Tariffs**
+- Purchase and feed-in tariffs are separate, so a fixed purchase price with spot-based feed-in is possible. The meters carry the tariffs, a device takes those of the meter it sits behind and can override them. Settings → Tariffs has a section for each.
+
+**Pages**
+- Home: a status glance with the device cards, one house timeline (past, plan and outlook, consumption by purpose, battery, prices), Today so far with the saving over 3, 7 and 30 days, and the energy flows as two bars.
+- Device and group pages: one timeline with past, now, plan and outlook; group pages show a lane per device on a shared time axis.
+- Savings: the planned saving per battery, car and device, and each day broken down per device.
+- Batteries: what the stored energy was paid for next to its value for planning.
+- Thermal models: the error when predicting 2 hours ahead.
+
+**Planning**
+- Plans are found faster: the optimizer stops once a plan is within 1 cent of the best one and starts from the previous plan.
+
+## Fixes
+
+- ENTSO-E: the tariff read the wrong one of two price series for DE-LU and AT; it now reads the public day-ahead price.
+- Savings: a battery's own use is paid as it happens, unexplained jumps of its state of charge no longer fall on the real house alone, and battery wear is part of the batteries' saving.
+- Cars: a car counts as plugged in after a trip unless it rarely is, so it no longer charges ahead on an expensive night.
+- Learning: a device's history starts at its first reading (the household baseline was learned far too low), and days with energy use count as driven.
+- The learned PV forecast keeps its weather archive on disk and stays within Open-Meteo's request limit.
+- Plan explanations: storing PV surplus while only a separately billed heat pump imports is no longer called "charging from grid".
+
+## Documentation
+
+https://nornwatt.com/docs/, with updated pages on tariffs, devices and the Home page.
+
+
+
+
 ## 0.3.0 (2026-12-01)
 
 Nornwatt now tells you when something is wrong, the household baseline is a device of its own, and the savings compare each device with its own behaviour without Nornwatt.
