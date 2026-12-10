@@ -6,8 +6,8 @@ __This is the development channel of Nornwatt. It runs a build of every merge to
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/6dfa7195e966a5309bb0e0a64ca422084a6efe39/branding/nornwatt-logo-on-dark.svg">
-    <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/6dfa7195e966a5309bb0e0a64ca422084a6efe39/branding/nornwatt-logo-on-light.svg" height="64">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/2f0774a97ac62fd3e8d613afbeb1a683babe600a/branding/nornwatt-logo-on-dark.svg">
+    <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/2f0774a97ac62fd3e8d613afbeb1a683babe600a/branding/nornwatt-logo-on-light.svg" height="64">
   </picture>
 </p>
 
@@ -24,8 +24,8 @@ __This is the development channel of Nornwatt. It runs a build of every merge to
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/6dfa7195e966a5309bb0e0a64ca422084a6efe39/docs/images/home-dark.png">
-  <img alt="The Nornwatt home page: live power flow, today's figures and the day's plan" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/6dfa7195e966a5309bb0e0a64ca422084a6efe39/docs/images/home-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/2f0774a97ac62fd3e8d613afbeb1a683babe600a/docs/images/home-dark.png">
+  <img alt="The Nornwatt home page: live power flow, today's figures and the day's plan" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/2f0774a97ac62fd3e8d613afbeb1a683babe600a/docs/images/home-light.png">
 </picture>
 
 ## What it is
