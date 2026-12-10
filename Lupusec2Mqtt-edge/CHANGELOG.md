@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.2.1 (2026-12-10)
+
+## 🛠️ Values are kept when the panel stops reporting them
+
+After the Lupus firmware update **HPGW-MAX2 0.0.3.7M**, the panel no longer reports the mode and setpoint of radiator thermostats (type 79) in its device list (#112). Until now Lupusec2Mqtt then published an empty mode and a setpoint of `0`. Because these messages are retained, this also wiped the last mode on the MQTT broker, and after a Home Assistant restart the climate entity stayed `unknown`.
+
+- When the panel's response holds no value for a thermostat's mode, setpoint or current temperature, Lupusec2Mqtt now **keeps the last value** and leaves the retained message on the broker alone. The log shows one warning per value ("no value in panel response, keeping last value") and an info line when the value comes back.
+- The same applies to the temperature, humidity, power and energy sensors: no more `0` readings when the panel response is incomplete.
+- The thermostat's current temperature is also read from `deviceGet` (`temp`) when the device list's status does not contain it.
+
+### Diagnostics
+- The diagnostics download (**Open Web UI** of the add-on) now also contains the raw panel responses `deviceListGet.raw.json` and `deviceGet.raw.json`, with every field the panel returns. Please attach this zip when you report a device that is not shown correctly (remove names you do not want to share).
+
+### Known limitation
+- On firmware HPGW-MAX2 0.0.3.7M, the thermostats' mode and setpoint are still not read from the panel; this release only stops them from being overwritten. Support for the new firmware follows once we know where the panel now exposes these values (#112).
+
+**Full Changelog**: https://github.com/CyberDNS/Lupusec2Mqtt/compare/v4.2.0...v4.2.1
+
+
+
+
 ## 4.2.0 (2026-11-13)
 
 ## ✨ Sensors and switches as their own devices in Home Assistant
