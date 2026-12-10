@@ -26,9 +26,14 @@ panel_icon: mdi:lightning-bolt
 # Optional direct port for read-only REST/MCP access from outside ingress.
 # Unmapped by default; set a host port in the add-on's Network settings and
 # set server.api_token in config.yaml first (see the Nornwatt README).
+# OCPP 1.6J central system: wallboxes connect to ws://<host>:9000/<charge point id>.
+# Unmapped by default (9000 may be taken on the host): set host port 9000 in the
+# add-on's Network settings, and add backends.ocpp to config.yaml.
 ports:
   8088/tcp: null
+  9000/tcp: null
 ports_description:
   8088/tcp: "Read-only REST API + MCP (needs server.api_token; leave empty to disable)"
+  9000/tcp: "OCPP 1.6J server for wallboxes (backend URL ws://<Home Assistant host>:9000/<charge point id>; needs backends.ocpp in config.yaml; leave empty to disable)"
 options: {}
 schema: {}

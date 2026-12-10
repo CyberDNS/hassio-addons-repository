@@ -19,5 +19,12 @@ ingress_port: 8088
 # Connects to this Home Assistant on its own (Supervisor proxy + SUPERVISOR_TOKEN),
 # so no long-lived token is needed. backends.homeassistant in config.yaml overrides it.
 homeassistant_api: true
+# OCPP 1.6J central system: wallboxes connect to ws://<host>:9000/<charge point id>.
+# Unmapped by default (9000 may be taken on the host): set host port 9000 in the
+# add-on's Network settings, and add backends.ocpp to config.yaml.
+ports:
+  9000/tcp: null
+ports_description:
+  9000/tcp: "OCPP 1.6J server for wallboxes (backend URL ws://<Home Assistant host>:9000/<charge point id>; needs backends.ocpp in config.yaml; leave empty to disable)"
 options: {}
 schema: {}
