@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1-dev.20261212122901 (2026-12-12)
+
+Dev snapshot from `main` (commit [16a364c](https://github.com/CyberDNS/nornwatt/commit/16a364c24c9f7c803c91e696970885a1eb5f1484)).
+
+
+
 ## 0.4.1-dev.20261212043126 (2026-12-12)
 
 Dev snapshot from `main` (commit [d90755b](https://github.com/CyberDNS/nornwatt/commit/d90755b15b1c1bc68629f00b4ec48e82106e497a)).
