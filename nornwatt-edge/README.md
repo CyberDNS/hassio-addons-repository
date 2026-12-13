@@ -6,8 +6,8 @@ __This is the edge channel of Nornwatt. It runs a tagged, validated version that
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.4.0/branding/nornwatt-logo-on-dark.svg">
-    <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.4.0/branding/nornwatt-logo-on-light.svg" height="64">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.5.0/branding/nornwatt-logo-on-dark.svg">
+    <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.5.0/branding/nornwatt-logo-on-light.svg" height="64">
   </picture>
 </p>
 
@@ -24,8 +24,8 @@ __This is the edge channel of Nornwatt. It runs a tagged, validated version that
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.4.0/docs/images/home-dark.png">
-  <img alt="The Nornwatt home page: live power flow, today's figures and the day's plan" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.4.0/docs/images/home-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.5.0/docs/images/home-dark.png">
+  <img alt="The Nornwatt home page: live power flow, today's figures and the day's plan" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.5.0/docs/images/home-light.png">
 </picture>
 
 ## What it is
@@ -86,6 +86,11 @@ Nornwatt is the new name of Energy Assistant. Home Assistant treats it as a new 
 | Nornwatt (dev)  | Nightly / unstable | on every merge to `main`                   |
 | Nornwatt (edge) | Pre-release        | on every published release                 |
 | Nornwatt        | Stable             | when a release is promoted after edge      |
+
+Each channel is a separate add-on with its own configuration and data. To switch
+channels without starting over, export the installation under **Settings → Backup &
+move**, stop that add-on, and import the file in the other one
+([Switching channels](https://nornwatt.com/docs/getting-started/switching-channels/)).
 
 ## Issues
 

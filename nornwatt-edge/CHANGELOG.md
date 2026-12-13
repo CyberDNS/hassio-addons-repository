@@ -1,5 +1,59 @@
 # Changelog
 
+## 0.5.0 (2026-12-13)
+
+Nornwatt can now control wallboxes over OCPP, move an installation between add-on channels, pay feed-in at the solar market value, and shows savings as one figure that counts energy held for later. The Plan, Savings and Learnings pages are rebuilt.
+
+## What you need to do
+
+Nothing. On the first start:
+
+- The recorded savings are recomputed once with the corrected car and battery-wear bookkeeping, as far back as the 5-minute history reaches (about two weeks).
+- A car without **Maximum charging power** raises an info alert asking for it. Nornwatt learns the car's power curve against that value. Old configurations still load.
+- The Learnings page fills its forecast comparison from the stored plans of the last days.
+
+To go back to 0.4.0, restore the backup Home Assistant takes before the update.
+
+## New
+
+**Wallboxes**
+- OCPP 1.6J: Nornwatt is a local central system for wallboxes that speak OCPP (Alfen, ABL, Keba, Mennekes and others), without a cloud. Set it up under Connections → OCPP and add the new device type "OCPP wallbox". In the add-on, map port 9000 under Network first.
+
+**Backup & move**
+- Settings → Backup & move exports the whole installation (configuration, secrets, history, savings, learned models) into one encrypted file and imports it elsewhere, for example to switch from the dev to the edge add-on.
+
+**Tariffs**
+- New feed-in tariff "Solar market value (ENTSO-E)": feed-in is paid at the month's market value of solar power, computed from ENTSO-E data, with optional zero payment at negative spot prices.
+
+**Savings**
+- One figure, **Saved**, on Home and Savings: the booked result plus what the plan expects from the energy the house holds for later in batteries, cars and heating or cooling. A day that charges for tomorrow no longer reads as a loss.
+- Savings page: a timeline of what was saved, with lanes for the energy held for later, next to "Where it comes from" and the figures for today, 3 and 7 days.
+
+**Pages**
+- Plan: one house timeline with lanes for household and solar, batteries, cars, heating and cooling, a "Coming next" list of every planned change with its reason, and the planned saving per day. Estimated prices show the range where 8 of 10 real prices landed.
+- Learnings: opens with how well the forecasts work, comparing forecast and reality for prices, solar and consumption over 7, 14 or 30 days, and for forecasts made up to several days ahead. The learned models are in a section below.
+
+**Cars**
+- New alert "‹car› is not charging", pushed to the phone, when a plugged-in car that should charge draws no power for 10 minutes.
+- Home warns when a car will miss its target, with the shortfall in percent.
+
+## Fixes
+
+- Cars: "Charge now" and disabling a car failed with an Internal Server Error.
+- Cars: the planned charge level now ends at the target when the charging starts late, and Home shows a charging car's power and its "Charging" badge.
+- Cars: a car that moves from one charging phase to the next no longer reads "starts charging". The same applies to batteries.
+- Savings: a car that stays plugged in past its deadline no longer cancels what it charged ahead.
+- Savings: battery wear is booked when the stored energy is used, not when the battery charges.
+- Learning: a car's power curve is learned against the car's own maximum and notices a car that takes a little less than requested. A battery whose charging slows down within a 5 % step is learned correctly.
+- Planning: energy left in a battery at the end of the plan is valued at what it cost plus wear, which cycles the batteries a little less.
+
+## Documentation
+
+https://nornwatt.com/docs/, with new pages on the OCPP wallbox, the solar market value and switching channels.
+
+
+
+
 ## 0.4.0 (2026-12-10)
 
 Nornwatt now learns how your cars are driven and plans them over several days, estimates electricity prices beyond the published ones and plans the days after along, and can test a device before it takes control of it.
