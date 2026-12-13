@@ -16,6 +16,9 @@ map:
     read_only: false
 ingress: true
 ingress_port: 8088
+# Pass POST bodies through ingress as a stream: without it the Supervisor reads
+# them into memory and refuses anything above 16 MiB (importing an export).
+ingress_stream: true
 # Connects to this Home Assistant on its own (Supervisor proxy + SUPERVISOR_TOKEN),
 # so no long-lived token is needed. backends.homeassistant in config.yaml overrides it.
 homeassistant_api: true
