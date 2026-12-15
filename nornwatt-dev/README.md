@@ -5,7 +5,7 @@ __This is the development channel of Nornwatt. It runs a build of every merge to
 ![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield]
 
 <p align="center">
-  <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/a195d90dcf1ec15aac38b1ab656eae901b9ed86b/branding/nornwatt-logo-badge.svg" height="72">
+  <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/82eecbc96b8456e933d30c69971b3d8f67e5415e/branding/nornwatt-logo-badge.svg" height="72">
 </p>
 
 <p align="center">
@@ -21,8 +21,8 @@ __This is the development channel of Nornwatt. It runs a build of every merge to
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/a195d90dcf1ec15aac38b1ab656eae901b9ed86b/docs/images/home-dark.png">
-  <img alt="The Nornwatt home page: live power flow, today's figures and savings, batteries and cars" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/a195d90dcf1ec15aac38b1ab656eae901b9ed86b/docs/images/home-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/82eecbc96b8456e933d30c69971b3d8f67e5415e/docs/images/home-dark.png">
+  <img alt="The Nornwatt home page: live power flow, today's figures and savings, batteries and cars" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/82eecbc96b8456e933d30c69971b3d8f67e5415e/docs/images/home-light.png">
 </picture>
 
 ## What it does
