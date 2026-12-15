@@ -1,7 +1,7 @@
 name: Nornwatt (edge)
-version: 0.5.0
+version: 0.6.0
 slug: nornwatt-edge
-description: Open-source, vendor-neutral energy management platform for homeowners (edge channel — validated pre-release builds)
+description: Open-source, vendor-neutral energy management for your home. (edge channel — validated pre-release builds)
 url: https://github.com/CyberDNS/nornwatt
 startup: application
 init: false
