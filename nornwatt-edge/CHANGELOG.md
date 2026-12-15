@@ -1,5 +1,55 @@
 # Changelog
 
+## 0.6.0 (2026-12-15)
+
+Nornwatt 0.6.0 gives the Cars, Batteries, Heating & cooling, Appliances and All devices pages the compact layout of Home, counts battery wear more realistically, and makes the savings figures more accurate. Planning no longer fails when a car is just below its charge limit.
+
+## What you need to do
+
+Nothing. On the first start:
+
+- The recorded savings are recomputed once with the corrected bookkeeping, as far back as the 5-minute history reaches (about two weeks). Figures of past days can change.
+- Each battery gets two new settings with defaults: **Capacity left after the rated cycles** (70 %) and **Minimum gain per stored kWh for a trade** (0.05 EUR). Check them on the battery's page if your battery's datasheet says otherwise.
+- If your configuration still has the advanced setting `outlook_price_margin`, it now has no effect and is reported with a warning. You can remove it.
+
+To go back to 0.5.0, restore the backup Home Assistant takes before the update.
+
+## New
+
+**Pages**
+- Cars, Batteries, Heating & cooling and Appliances: one compact row per device as on Home, a **Coming next** list for that group, then its timeline and what it saved. Each device's own page keeps the details (day strip, weekly plan, plan cards).
+- Cars: **Charge now** asks for the target first and turns into **Stop** while force charging. The guest car has its own row whenever a charger exists.
+- Batteries: the value of stored energy for planning is now edited on the battery's own page, next to the price paid.
+- All devices: the same group cards and rows as Home, with new rows for solar, chargers and meters.
+- Device pages (battery, car, heating or cooling device) show the savings timeline of that device with the figures for today, 3 and 7 days.
+
+**Batteries**
+- Wear counts only the capacity a battery loses over its rated cycles, not its whole purchase price. A new minimum gain per stored kWh keeps the plan from trading grid energy for gains too thin to pay off. PV surplus is never charged that margin.
+
+**Plan**
+- A reason that points to a later price names the day from today ("tomorrow", a weekday) and says when that price is only estimated. The price lane continues to the moment the reason names, with the range of an estimated price.
+- New advanced setting `estimated_price_caution` (off by default) to plan battery purchases cautiously on estimated prices.
+
+**Price forecast**
+- New warning "Price outlook missing" when a spot price forecast is configured but the plan has no outlook beyond the published prices.
+
+## Fixes
+
+- Planning: a plugged-in car that dropped just below its charge limit made every planning run fail, and after 45 minutes the fail-safe released all devices. Such a car now charges what it can; if a car's goal still cannot be met, the plan leaves that goal out and says so in a warning.
+- Price forecast: after a restart while ENTSO-E did not answer, the plan lost its outlook beyond 48 hours. The weather forecast is now kept across restarts and fetched even when ENTSO-E fails.
+- Savings: the house "without Nornwatt" now keeps its battery at its minimum and pays for the battery's standing loss, instead of letting it run empty for free.
+- Savings: energy a car charged ahead always has a value, follows the newest prices, and is no longer counted twice when its value changes.
+- Savings: a recompute continues from the bookkeeping state at its start instead of starting both houses equal.
+- Backup & move: an import refused as too large by something in front of Nornwatt shows a plain explanation instead of "413 Content Too Large".
+- Add-on page: the logo is readable on any Home Assistant theme.
+
+## Documentation
+
+https://nornwatt.com/docs/, with updated pages for the reworked device pages, battery wear and estimated prices.
+
+
+
+
 ## 0.5.0 (2026-12-13)
 
 Nornwatt can now control wallboxes over OCPP, move an installation between add-on channels, pay feed-in at the solar market value, and shows savings as one figure that counts energy held for later. The Plan, Savings and Learnings pages are rebuilt.
