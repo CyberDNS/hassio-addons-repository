@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.7.0 (2026-12-18)
+
+Nornwatt 0.7.0 compares your savings with several houses without Nornwatt, from no PV and no battery up to a smart wallbox, and shows what each step brought. A saving now counts only once it is realized. Cars that are not plugged in get a plan from their habits and weekly plan, and every charge-plan target shows in the car's graph.
+
+## What you need to do
+
+Nothing. On the first start:
+
+- Your previous savings comparison becomes your first own **comparison profile**, with the same figures and the same Home Assistant entities. The built-in levels are added next to it.
+- Every comparison profile is recomputed once with the new bookkeeping, as far back as the 5-minute history reaches (about two weeks). Figures of past days can change, and the Savings page says while a level is still being recomputed.
+- Home Assistant gets savings sensors for each comparison profile. The sensor **Real savings** is now named **Settled savings**; its entity id stays the same.
+- A charger's settings **Without Nornwatt** and **It starts at** are read once into the first comparison profile and are no longer shown on the charger. Change them in the comparison profiles from now on.
+
+To go back to 0.6.0, restore the backup Home Assistant takes before the update.
+
+## New
+
+**Savings**
+- **Comparison profiles**: compare with a built-in level (No PV/battery, PV only, PV + battery with cars charging at plug-in, cars on a night timer, cars on a smart wallbox) or with up to 5 profiles of your own. Pick one with **Compared with** in the header of Home, Savings and the device pages. Every profile is recorded all the time, so switching shows its full history.
+- Your own profiles describe each device without Nornwatt: a battery for self-consumption, night charging up to a level or discharging in peak hours only; a charger with any of its behaviours or a charging window; a heating or cooling device as a plain thermostat or only in allowed hours. A new profile is filled from the history still there.
+- **What each level brought**: a new panel on the Savings page stacks what PV, battery, night timer, smart wallbox and Nornwatt each added over the chosen period.
+- **Savings are booked only when realized.** When one house has stored or bought energy the other will only use or buy later, the difference waits as **open money** next to the saved figure and is booked when the other house catches up. The saved figure no longer jumps when a new plan values stored energy differently.
+
+**Cars**
+- A car that is not plugged in gets an expected charging session from its driving habits, weekly plan or a day override, shown with a dashed "expected" line in its graph. Nothing is controlled until the car is really plugged in.
+- Every charge-plan target in range appears in the car's graph (open diamond = weekly plan, filled = day override), with a dotted line at the charge limit. A later target above the charge limit, such as 100 % for a trip, keeps its real value: the part above the limit is charged just before departure.
+
+## Fixes
+
+- Savings: the comparison car's head start now stays with the car until the real car buys the matching energy, instead of being booked as a saving at unplug and bought again in the next session.
+- Savings: the built-in levels were set up before the PV was known, so some were missing and "No PV/battery" counted PV. They are rebuilt once from the history.
+
+## API and MCP
+
+- Savings endpoints and MCP tools take a comparison profile; new endpoints and tools list the profiles and return what each level brought.
+- Timeline API: `car_targets` and `car_charge_limit_pct` replace `car_target`.
+
+## Documentation
+
+https://nornwatt.com/docs/, with new pages for comparison profiles, open money and expected charging sessions.
+
+
+
+
 ## 0.6.0 (2026-12-15)
 
 Nornwatt 0.6.0 gives the Cars, Batteries, Heating & cooling, Appliances and All devices pages the compact layout of Home, counts battery wear more realistically, and makes the savings figures more accurate. Planning no longer fails when a car is just below its charge limit.
