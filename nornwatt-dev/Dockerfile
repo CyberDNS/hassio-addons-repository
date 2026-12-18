@@ -1,3 +1,3 @@
-FROM ghcr.io/cyberdns/nornwatt:0.6.1-dev.20261217180857
+FROM ghcr.io/cyberdns/nornwatt:0.6.1-dev.20261218115938
 USER root
 ENTRYPOINT ["nornwatt", "/config/config.yaml", "--db", "/data/nornwatt.db"]
