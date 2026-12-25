@@ -1,5 +1,68 @@
 # Changelog
 
+## 0.8.0 (2026-12-25)
+
+Nornwatt 0.8.0 knows what kind of day it is: home office, day off, public holiday, away or a journey, entered by hand or read from your Home Assistant calendars. Cars, consumption forecasts and charge targets follow it. The settings are rebuilt around what a device needs, with setup from Home Assistant's Energy dashboard, and Nornwatt now follows your region's currency, units, time zone and number format.
+
+## What you need to do
+
+For most installations: nothing. **If you use the REST API or the MCP tools in your own scripts**, change the field names with a currency in them (see "API and MCP" below); the old names are gone.
+
+On the first start:
+
+- Your configuration is updated automatically, with the same values: price settings lose the currency in their name (for example `price_eur_per_kwh` is now `price_per_kwh`), a time zone set on a car, learned habit or tariff moves to the new regional settings, and a car's excluded days become "away" entries in the calendar.
+- Meters, PV and batteries import up to 2 years of past data once from their Home Assistant sensors. Hours Nornwatt measured itself are never replaced.
+- Currency, time zone, units and country are taken from Home Assistant. Check them under **Settings → Region & language**.
+- **Held for later** can show a different amount for batteries (see "Fixes"). **Saved** does not change.
+
+To go back to 0.7.0, restore the backup Home Assistant takes before the update: 0.7.0 does not know the new names in the configuration.
+
+## New
+
+**Calendar and day types**
+- Add the people of your household with their working days and public holidays (by country and region). A new **Calendar** page shows the day type of each person, the household and each car, and lets you change it for a day or a range, also in the past.
+- **Home Assistant calendars** can fill in the day types: you choose the calendars and which events mean what, in any language.
+- **Cars** learn their habits per day type, and can have a charge target per day type.
+- **Journeys**: a journey in the calendar with a distance sets the car's charge target for its departure. While a car is away, nothing is planned for it until it is expected back.
+- **Consumption forecasts** use the day types where that makes the forecast better, and stay as they are where it does not. The Learning page shows which.
+
+**Settings and setup**
+- Settings are in five groups with a search. Each device page has one card per topic with its live state, and expert settings in one place. A new device asks only for what is needed.
+- **Setup from Home Assistant's Energy dashboard** adds grid, solar, batteries and fixed prices together. A checklist on Home shows what the plan still lacks.
+- The form says what a power sensor reports right now ("Now 2.4 kW, producing"), with a switch to reverse the direction.
+- A battery's minimum gain for a grid trade is chosen as Careful, Balanced, Maximum savings or an own value.
+- **Colours** of groups and devices can be chosen, and are the same on every page.
+
+**Region**
+- Money is shown in your currency, and numbers, dates, times, distances and temperatures follow your region. ENTSO-E prices, the solar market value and the learned price forecast work only in euro for now.
+
+**Forecasts and learning**
+- The forecast of a heat pump follows its on/off cycle for the next hours, and shows when it will likely stop or start.
+- A switch with a power sensor learns the power of its load. The rated power is then only an optional starting value.
+- Heating and cooling devices learn how their drift depends on their own temperature and what each start costs. Savings and the shown forecast use this; the plan uses a simpler model so that it is ready in time (expert setting to change it).
+- Uncontrolled devices show their forecast as their plan in the timelines.
+
+## Fixes
+
+- Savings: **Held for later** follows one rule for all devices. For batteries it is now what was paid for the energy they still hold compared with the other house.
+- Savings: one time range applies to all savings views.
+- Cars: the expected charge level on arrival takes off only what is left of today's use, also after a restart or when the car was not plugged in.
+- Planning: a car's goal is no longer dropped because a first planning attempt ran out of time. If planning really takes too long, a separate alert says so.
+- Alerts: "Planning keeps hitting its time limit" appears only when a meaningful amount is left open.
+- Heating and cooling: a restart or update of Nornwatt no longer switches a device on without need.
+
+## API and MCP
+
+- **Breaking:** field names no longer contain a currency (`cost_eur` is now `cost`, `price_eur_per_kwh` is now `price_per_kwh`, and so on), also for recorded history. There are no aliases. The currency is in its own field, `currency`.
+- New endpoints for the regional settings, the calendar and the setup; day types appear in the vehicle API and MCP tools.
+
+## Documentation
+
+https://nornwatt.com/docs/, with new pages for the calendar and day types, connecting calendars and the setup from Home Assistant.
+
+
+
+
 ## 0.7.0 (2026-12-18)
 
 Nornwatt 0.7.0 compares your savings with several houses without Nornwatt, from no PV and no battery up to a smart wallbox, and shows what each step brought. A saving now counts only once it is realized. Cars that are not plugged in get a plan from their habits and weekly plan, and every charge-plan target shows in the car's graph.
