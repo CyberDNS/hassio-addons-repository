@@ -1,5 +1,23 @@
 # Changelog
 
+## 4.3.0 (2026-12-26)
+
+## ✨ Support for the CO detector
+
+Lupusec CO detectors (type 13) now show up in Home Assistant as their own device with a **carbon monoxide** binary sensor (#82).
+
+- The sensor switches to **on** as soon as the panel reports an alarm for the detector, and is **off** otherwise.
+
+### ⚠️ Please help testing
+The alarm state is **not yet confirmed on real hardware**. Please don't rely on the sensor in Home Assistant for your safety until it is.
+
+If you own a CO detector, please tell us in #82 whether the sensor appears and whether it reacts to the detector's test button (this may trigger your alarm system, including the siren). The diagnostics zip (**Open Web UI** of the add-on), downloaded while the alarm is active, helps a lot. Never test with real carbon monoxide.
+
+**Full Changelog**: https://github.com/CyberDNS/Lupusec2Mqtt/compare/v4.2.1...v4.3.0
+
+
+
+
 ## 4.2.1 (2026-12-10)
 
 ## 🛠️ Values are kept when the panel stops reporting them
