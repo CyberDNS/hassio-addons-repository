@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.2-dev.20261226055949 (2026-12-26)
+
+Dev snapshot from `master` (commit [3ef8237](https://github.com/CyberDNS/Lupusec2Mqtt/commit/3ef8237b1b4d1201b431c848404bd4bd4d42b187)).
+
+
+
 ## 4.2.1-dev.20261210172612 (2026-12-10)
 
 Dev snapshot from `master` (commit [5cadf23](https://github.com/CyberDNS/Lupusec2Mqtt/commit/5cadf234dbeeba9f43cb8eb392396b757c4b273f)).
