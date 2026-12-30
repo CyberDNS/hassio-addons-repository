@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10.0-dev.20261230210455 (2026-12-30)
+
+- fix(server): bound the time spent cancelling tasks on stop and reload
+- fix(devices): sync imported energy consumers at runtime
+- fix(release): derive dev add-on versions from the release branch and fill its changelog
+- fix(server): time each step of stop and bound the Home Assistant websocket close
+- build(dev): pin ruff in the dev extra and add a documentation check script
+
+Commit [be15734](https://github.com/CyberDNS/nornwatt/commit/be15734ff61721648f7957304df8a330bbe7f9f7) on `release/v0.10.0`.
+
 ## 0.8.1-dev.20261230120003 (2026-12-30)
 
 Dev build from `release/v0.9.0` (commit [02b4691](https://github.com/CyberDNS/nornwatt/commit/02b46918d2b087a0fe9063d7449c3d0e0239f84d)).
