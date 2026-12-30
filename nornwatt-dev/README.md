@@ -1,11 +1,11 @@
 # Home Assistant Add-on: Nornwatt (dev)
 
-__This is the development channel of Nornwatt. It runs a build of every merge to the `main` branch and may be unstable. Do not use in a production environment unless you fully understand the implications.__
+__This is the development channel of Nornwatt. It runs the next version while it is on trial, before it goes to the edge channel, and may be unstable. Do not use in a production environment unless you fully understand the implications.__
 
 ![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield]
 
 <p align="center">
-  <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/0bafbd5a1c808f8845e783749591e6bc620e6562/branding/nornwatt-logo-badge.svg" height="72">
+  <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/02b46918d2b087a0fe9063d7449c3d0e0239f84d/branding/nornwatt-logo-badge.svg" height="72">
 </p>
 
 <p align="center">
@@ -21,8 +21,8 @@ __This is the development channel of Nornwatt. It runs a build of every merge to
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/0bafbd5a1c808f8845e783749591e6bc620e6562/docs/images/home-dark.png">
-  <img alt="The Nornwatt home page: live power flow, today's figures and savings, batteries and cars" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/0bafbd5a1c808f8845e783749591e6bc620e6562/docs/images/home-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/02b46918d2b087a0fe9063d7449c3d0e0239f84d/docs/images/home-dark.png">
+  <img alt="The Nornwatt home page: live power flow, today's figures and savings, batteries and cars" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/02b46918d2b087a0fe9063d7449c3d0e0239f84d/docs/images/home-light.png">
 </picture>
 
 ## What it does
@@ -63,7 +63,7 @@ has been, **Verdandi**, what is coming to be, and **Skuld**, what shall be. Norn
 home in the same three ways and brings them together into one plan. That is what the logo shows: three threads
 running into one bolt.
 
-The dev channel tracks the `main` branch of [CyberDNS/nornwatt](https://github.com/CyberDNS/nornwatt) and is updated on every merge to `main`.
+The dev channel tracks the release branches (`release/v…`) of [CyberDNS/nornwatt](https://github.com/CyberDNS/nornwatt) and is updated with every build of the version on trial.
 
 ## Getting started
 
@@ -82,11 +82,11 @@ Everything can be configured in the web UI (**Settings**). It is stored in `conf
 
 ## Release channels
 
-| Add-on          | Stability          | Updated                                    |
-| --------------- | ------------------ | ------------------------------------------ |
-| Nornwatt (dev)  | Nightly / unstable | on every merge to `main`                   |
-| Nornwatt (edge) | Pre-release        | on every published release                 |
-| Nornwatt        | Stable             | when a release is promoted after edge      |
+| Add-on          | Stability        | Updated                                       |
+| --------------- | ---------------- | --------------------------------------------- |
+| Nornwatt (dev)  | Trial / unstable | with every build of the next version on trial |
+| Nornwatt (edge) | Pre-release      | on every published release                    |
+| Nornwatt        | Stable           | when a release is promoted after edge         |
 
 Each channel is a separate add-on with its own configuration and data. To switch
 channels without starting over, export the installation under **Settings → Backup &
