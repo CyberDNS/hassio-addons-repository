@@ -2,17 +2,21 @@
 
 ## 0.10.0 (2026-12-31)
 
+## New
+
+- Devices and power sensors you add to Home Assistant's Energy dashboard now appear in Nornwatt by themselves within a few minutes. "Fetch now" gets them right away and says what changed.
+- The list shows for each device whether it is measured, estimated or still learning.
+
 ## Fixed
 
-- Nornwatt no longer risks getting stuck when it shuts down or applies new settings while a request to Home Assistant is in progress, and it always hands control back to your devices on exit.
-- Sync imported energy consumers at runtime.
-- Development builds of the add-on now carry the number of the upcoming release, and their Home Assistant changelog lists the changes they contain.
-- Stopping or restarting Nornwatt no longer waits about 10 seconds when Home Assistant's connection has gone silent, and the log now says how long each step of the stop took.
-- And 5 smaller changes inside.
+- Devices keep their history when you rename them, reorder them or add a power sensor.
+- If Home Assistant can't be reached, Nornwatt keeps the devices, says that the list may be old, and tries again.
+- Saving settings and stopping no longer hang, and stopping is faster.
 
 ## What you need to do
 
 Nothing.
+
 
 
 ## 0.8.0 (2026-12-25)
