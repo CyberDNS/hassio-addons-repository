@@ -18,7 +18,6 @@
 Nothing.
 
 
-
 ## 0.8.0 (2026-12-25)
 
 Nornwatt 0.8.0 knows what kind of day it is: home office, day off, public holiday, away or a journey, entered by hand or read from your Home Assistant calendars. Cars, consumption forecasts and charge targets follow it. The settings are rebuilt around what a device needs, with setup from Home Assistant's Energy dashboard, and Nornwatt now follows your region's currency, units, time zone and number format.
