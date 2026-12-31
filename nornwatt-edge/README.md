@@ -5,7 +5,7 @@ __This is the edge channel of Nornwatt. It runs a tagged, validated version that
 ![Supports aarch64 Architecture][aarch64-shield] ![Supports amd64 Architecture][amd64-shield]
 
 <p align="center">
-  <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.8.0/branding/nornwatt-logo-badge.svg" height="72">
+  <img alt="Nornwatt" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.10.0/branding/nornwatt-logo-badge.svg" height="72">
 </p>
 
 <p align="center">
@@ -21,8 +21,8 @@ __This is the edge channel of Nornwatt. It runs a tagged, validated version that
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.8.0/docs/images/home-dark.png">
-  <img alt="The Nornwatt home page: live power flow, today's figures and savings, batteries and cars" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.8.0/docs/images/home-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.10.0/docs/images/home-dark.png">
+  <img alt="The Nornwatt home page: live power flow, today's figures and savings, batteries and cars" src="https://raw.githubusercontent.com/CyberDNS/nornwatt/v0.10.0/docs/images/home-light.png">
 </picture>
 
 ## What it does
@@ -82,11 +82,11 @@ Everything can be configured in the web UI (**Settings**). It is stored in `conf
 
 ## Release channels
 
-| Add-on          | Stability          | Updated                                    |
-| --------------- | ------------------ | ------------------------------------------ |
-| Nornwatt (dev)  | Nightly / unstable | on every merge to `main`                   |
-| Nornwatt (edge) | Pre-release        | on every published release                 |
-| Nornwatt        | Stable             | when a release is promoted after edge      |
+| Add-on          | Stability        | Updated                                       |
+| --------------- | ---------------- | --------------------------------------------- |
+| Nornwatt (dev)  | Trial / unstable | with every build of the next version on trial |
+| Nornwatt (edge) | Pre-release      | on every published release                    |
+| Nornwatt        | Stable           | when a release is promoted after edge         |
 
 Each channel is a separate add-on with its own configuration and data. To switch
 channels without starting over, export the installation under **Settings → Backup &

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0 (2026-12-31)
+
+## Fixed
+
+- Nornwatt no longer risks getting stuck when it shuts down or applies new settings while a request to Home Assistant is in progress, and it always hands control back to your devices on exit.
+- Sync imported energy consumers at runtime.
+- Development builds of the add-on now carry the number of the upcoming release, and their Home Assistant changelog lists the changes they contain.
+- Stopping or restarting Nornwatt no longer waits about 10 seconds when Home Assistant's connection has gone silent, and the log now says how long each step of the stop took.
+- And 5 smaller changes inside.
+
+## What you need to do
+
+Nothing.
+
+
 ## 0.8.0 (2026-12-25)
 
 Nornwatt 0.8.0 knows what kind of day it is: home office, day off, public holiday, away or a journey, entered by hand or read from your Home Assistant calendars. Cars, consumption forecasts and charge targets follow it. The settings are rebuilt around what a device needs, with setup from Home Assistant's Energy dashboard, and Nornwatt now follows your region's currency, units, time zone and number format.
