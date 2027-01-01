@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.13.0-dev.20270101173248 (2027-01-01)
+
+## What is new
+
+- Each page now opens with a short status line such as the next thing your battery or car will do, and the extra figures for experts are tucked under a "Details" link that your browser keeps open or closed as you left it.
+- Pages are easier to read at a glance: explanations open from a small (i) next to what they explain, lists of planned changes show three rows with "more" for the rest, and on a phone every page fits the screen with its title shown in full.
+- You can now see in Settings which internet services Nornwatt talks to for prices, forecasts and battery clouds, and the data each one gets from you.
+- Every device and car now has its own details page under Learning: what Nornwatt learned about it, what it did compared with what was intended, why each coming step happens and, for batteries, what the stored energy cost. The device pages are shorter and link to it with "Details ›".
+- A device can now be given a new ID in its settings, and its history, costs, savings and Home Assistant entities go with it; a renamed device found in the configuration can keep its data too, once you confirm.
+- And 4 smaller changes inside.
+
+## Fixed
+
+- Setting up from Home Assistant no longer suggests adding a power sensor to a battery or device that already gets its power another way. Offers that may already be set up through their own integration say so, and every offer is shown by a readable name.
+- Savings no longer shows "about even" before anything has been measured: on a new installation or a new comparison profile it reads "Not measured yet" or "Measuring since …" until the first whole day is in, and the chart draws no line until then.
+- On a phone, the time axis under the plan and device charts now shows times with each day named once where it starts, and the price label no longer covers the price line.
+- Switching the time range on the Savings page no longer pauses for a second or two now and then.
+- Picking another savings range now ends a zoom on the savings charts, and zooming or panning in time no longer shifts a chart's vertical scale.
+- Before anything has been measured, the Savings chart now just says "Not measured yet" instead of showing 0,00 € lines for held energy, and the chart axes show the currency once, upright.
+- Messages about a single car now appear only on that car's page, not on the Plan page. When a car has no charging to do, its page says so in one short sentence.
+- The bottom status bar now fits the screen, so the alerts bell and the number of alerts are always shown in full, also on narrower screens.
+- Until your savings have been measured, "Held for later" shows a dash with an explanation instead of 0,00 €, on the Savings page, on Home and on device pages.
+
+## What you need to do
+
+Nothing.
+
+Commit [7c32a84](https://github.com/CyberDNS/nornwatt/commit/7c32a84d4609cd2022e45a45f54d7614035bb427) on `release/v0.13.0`.
+
 ## 0.12.0-dev.20270101120810 (2027-01-01)
 
 ## What is new
