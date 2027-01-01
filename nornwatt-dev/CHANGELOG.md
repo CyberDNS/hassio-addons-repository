@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.12.0-dev.20270101120810 (2027-01-01)
+
+## What is new
+
+- Each page now opens with a short status line such as the next thing your battery or car will do, and the extra figures for experts are tucked under a "Details" link that your browser keeps open or closed as you left it.
+- Pages are easier to read at a glance: explanations open from a small (i) next to what they explain, lists of planned changes show three rows with "more" for the rest, and on a phone every page fits the screen with its title shown in full.
+- And 1 smaller change inside.
+
+## Fixed
+
+- Setting up from Home Assistant no longer suggests adding a power sensor to a battery or device that already gets its power another way. Offers that may already be set up through their own integration say so, and every offer is shown by a readable name.
+- Savings no longer shows "about even" before anything has been measured: on a new installation or a new comparison profile it reads "Not measured yet" or "Measuring since …" until the first whole day is in, and the chart draws no line until then.
+- On a phone, the time axis under the plan and device charts now shows times with each day named once where it starts, and the price label no longer covers the price line.
+
+## What you need to do
+
+Nothing.
+
+Commit [29efec3](https://github.com/CyberDNS/nornwatt/commit/29efec32aeca6ecaf4a54d7aa34ff05eedd77988) on `release/v0.12.0`.
+
 ## 0.11.0-dev.20261231171158 (2026-12-31)
 
 ## What is new
