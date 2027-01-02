@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.14.0-dev.20270102050827 (2027-01-02)
+
+## What is new
+
+- Each page now opens with a short status line such as the next thing your battery or car will do, and the extra figures for experts are tucked under a "Details" link that your browser keeps open or closed as you left it.
+- Pages are easier to read at a glance: explanations open from a small (i) next to what they explain, lists of planned changes show three rows with "more" for the rest, and on a phone every page fits the screen with its title shown in full.
+- You can now see in Settings which internet services Nornwatt talks to for prices, forecasts and battery clouds, and the data each one gets from you.
+- Every device and car now has its own details page under Learning: what Nornwatt learned about it, what it did compared with what was intended, why each coming step happens and, for batteries, what the stored energy cost. The device pages are shorter and link to it with "Details ›".
+- A device can now be given a new ID in its settings, and its history, costs, savings and Home Assistant entities go with it; a renamed device found in the configuration can keep its data too, once you confirm.
+- Home is much shorter now: it shows where your power comes from and goes to right now, and the coming day as the price with one line per battery, car and heating device.
+- And 4 smaller changes inside.
+
+## Fixed
+
+- Setting up from Home Assistant no longer suggests adding a power sensor to a battery or device that already gets its power another way. Offers that may already be set up through their own integration say so, and every offer is shown by a readable name.
+- Savings no longer shows "about even" before anything has been measured: on a new installation or a new comparison profile it reads "Not measured yet" or "Measuring since …" until the first whole day is in, and the chart draws no line until then.
+- On a phone, the time axis under the plan and device charts now shows times with each day named once where it starts, and the price label no longer covers the price line.
+- Switching the time range on the Savings page no longer pauses for a second or two now and then.
+- Picking another savings range now ends a zoom on the savings charts, and zooming or panning in time no longer shifts a chart's vertical scale.
+- Messages about a single car now appear only on that car's page, not on the Plan page. When a car has no charging to do, its page says so in one short sentence.
+- The bottom status bar now fits the screen, so the alerts bell and the number of alerts are always shown in full, also on narrower screens.
+- Until your savings have been measured, "Held for later" shows a dash with an explanation instead of 0,00 €, on the Savings page, on Home and on device pages.
+- On a phone, the time axis of the timelines now shows short marks every three hours between its time labels.
+- If Nornwatt is stopped or restarted right after it starts, it now still hands your batteries and chargers back to their own control and keeps the data it has collected.
+- Batteries that slow down when almost full no longer set off a false alarm, while one that really stops charging is still reported.
+- Long device names are no longer truncated on a phone, and the plan's explanations on a device's Learning details page are brief, with the complete text behind an info button.
+- On Home, a car that is away from its charger now has a clearly dashed line again, in light and dark colours.
+- A battery that charges slowly near full, as it usually does, no longer raises a false alert that it does not follow the plan.
+- The battery's learned charging power near full no longer jumps up after a few minutes of faster charging or a wrong charge reading, so slow top-up charges no longer raise a false alert.
+- Home now shows the same current price as the status bar, and the price and its bars appear as soon as they exist, without reloading the page.
+- On a phone, the timeline charts no longer print the word now on top of the first chart title; the now line still shows where the present is.
+
+## What you need to do
+
+Nothing.
+
+Commit [1fc27d8](https://github.com/CyberDNS/nornwatt/commit/1fc27d835b18df05a385faf88add017373d2db55) on `release/v0.14.0`.
+
 ## 0.13.0-dev.20270101173248 (2027-01-01)
 
 ## What is new
