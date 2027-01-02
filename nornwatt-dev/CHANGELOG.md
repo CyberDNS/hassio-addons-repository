@@ -1,5 +1,51 @@
 # Changelog
 
+## 0.15.0-dev.20270102131928 (2027-01-02)
+
+## What is new
+
+- Each page now opens with a short status line such as the next thing your battery or car will do, and the extra figures for experts are tucked under a "Details" link that your browser keeps open or closed as you left it.
+- Pages are easier to read at a glance: explanations open from a small (i) next to what they explain, lists of planned changes show three rows with "more" for the rest, and on a phone every page fits the screen with its title shown in full.
+- You can now see in Settings which internet services Nornwatt talks to for prices, forecasts and battery clouds, and the data each one gets from you.
+- Every device and car now has its own details page under Learning: what Nornwatt learned about it, what it did compared with what was intended, why each coming step happens and, for batteries, what the stored energy cost. The device pages are shorter and link to it with "Details ›".
+- A device can now be given a new ID in its settings, and its history, costs, savings and Home Assistant entities go with it; a renamed device found in the configuration can keep its data too, once you confirm.
+- Home is much shorter now: it shows where your power comes from and goes to right now, and the coming day as the price with one line per battery, car and heating device.
+- The bar at the bottom of every page now shows what your home uses and produces right now, opens with a tap to list warnings and every device drawing power, and new warnings pop up just above it instead of inside the page.
+- Home now shows what Nornwatt saved over the last 30 days and its share of your electricity bill, plus one chart of the coming day with the price, what covers the house, your batteries, cars and heating or cooling, which you can read at any moment by dragging over it.
+- The Savings page now shows today's energy and cost, by tariff when you have several, and the breakdown of where your energy came from and went to, with its own choice of period.
+- With a flat-rate tariff Home no longer shows a price row, and with power charges the House chart shows your grid limit or this month's peak as a dashed line with anything the plan draws above it in red.
+- And 4 smaller changes inside.
+
+## Fixed
+
+- Setting up from Home Assistant no longer suggests adding a power sensor to a battery or device that already gets its power another way. Offers that may already be set up through their own integration say so, and every offer is shown by a readable name.
+- Savings no longer shows "about even" before anything has been measured: on a new installation or a new comparison profile it reads "Not measured yet" or "Measuring since …" until the first whole day is in, and the chart draws no line until then.
+- On a phone, the time axis under the plan and device charts now shows times with each day named once where it starts, and the price label no longer covers the price line.
+- Switching the time range on the Savings page no longer pauses for a second or two now and then.
+- Picking another savings range now ends a zoom on the savings charts, and zooming or panning in time no longer shifts a chart's vertical scale.
+- Messages about a single car now appear only on that car's page, not on the Plan page. When a car has no charging to do, its page says so in one short sentence.
+- The bottom status bar now fits the screen, so the alerts bell and the number of alerts are always shown in full, also on narrower screens.
+- Until your savings have been measured, "Held for later" shows a dash with an explanation instead of 0,00 €, on the Savings page, on Home and on device pages.
+- On a phone, the time axis of the timelines now shows short marks every three hours between its time labels.
+- If Nornwatt is stopped or restarted right after it starts, it now still hands your batteries and chargers back to their own control and keeps the data it has collected.
+- Batteries that slow down when almost full no longer set off a false alarm, while one that really stops charging is still reported.
+- Long device names are no longer truncated on a phone, and the plan's explanations on a device's Learning details page are brief, with the complete text behind an info button.
+- A battery that charges slowly near full, as it usually does, no longer raises a false alert that it does not follow the plan.
+- The battery's learned charging power near full no longer jumps up after a few minutes of faster charging or a wrong charge reading, so slow top-up charges no longer raise a false alert.
+- Home now shows the same current price as the status bar, and the price and its bars appear as soon as they exist, without reloading the page.
+- On a phone, the timeline charts no longer print the word now on top of the first chart title; the now line still shows where the present is.
+- A car's planned charge level now drops after an expected trip, stays empty during its absence, and climbs while it charges, on Home, the Plan page and each car's own page.
+- The Home page no longer has its own comparison chooser: it shows the comparison you pick on the Savings page.
+- On Home, the price chart's numbers now follow the day's lowest and highest price, so the line uses the whole chart and its ups and downs are easier to read.
+- The saving on Home now shows the amount without a plus sign, and its small curve ends in a dot marking today.
+- On Home, the batteries and each car now show a value for charging above their line and for discharging below it, so a long evening discharge is no longer left without one while tiny slivers stay unlabelled.
+
+## What you need to do
+
+Nothing.
+
+Commit [a072536](https://github.com/CyberDNS/nornwatt/commit/a072536009553aed4045d98a4493f2ef4f4e7be5) on `release/v0.15.0`.
+
 ## 0.14.0-dev.20270102050827 (2027-01-02)
 
 ## What is new
